@@ -1,0 +1,41 @@
+# --- Environment / secrets -------------------------------------
+.env
+.env.local
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# --- Python ----------------------------------------------------
+backend/venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Node / frontend -------------------------------------------
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Local data / generated files ------------------------------
+storage/researchpilot.db
+storage/researchpilot.db-shm
+storage/researchpilot.db-wal
+storage/uploaded_papers/*
+storage/generated_reports/*
+storage/generated_diagrams/*
+storage/generated_presentations/*
+!storage/uploaded_papers/.gitkeep
+!storage/generated_reports/.gitkeep
+
+# --- OS / editors ----------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

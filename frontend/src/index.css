@@ -1,0 +1,306 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-950 text-white/85 font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(211, 166, 63, 0.13), transparent),
+      radial-gradient(ellipse 50% 40% at 100% 10%, rgba(211, 166, 63, 0.05), transparent);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-gold-500/30 text-white;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-white;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-white/10;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gold-600/50;
+  }
+
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8) sepia(0.3) saturate(2);
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/[0.08] bg-white/[0.035] backdrop-blur-xl;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  }
+
+  .glass-strong {
+    @apply rounded-2xl border border-white/10 bg-ink-900/90 backdrop-blur-2xl;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-hover {
+    @apply transition-all duration-300 hover:border-gold-500/30 hover:bg-white/[0.05];
+  }
+
+  .gold-text {
+    @apply bg-gradient-to-r from-gold-200 via-gold-400 to-gold-600 bg-clip-text text-transparent;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400/90;
+  }
+
+  .page-title {
+    @apply font-display text-2xl font-semibold tracking-tight text-white sm:text-[28px];
+  }
+
+  .page-subtitle {
+    @apply mt-1.5 text-sm leading-relaxed text-white/50;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/45;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    @apply w-full rounded-xl border border-white/10 bg-ink-900/80 px-3.5 py-2.5 text-sm text-white placeholder-white/25 outline-none transition;
+    @apply focus:border-gold-500/60 focus:ring-2 focus:ring-gold-500/15;
+  }
+
+  .select {
+    @apply cursor-pointer appearance-none pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ffffff80' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 15px;
+  }
+
+  .textarea {
+    @apply min-h-[110px] resize-y leading-relaxed;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200;
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950;
+    @apply disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-gold {
+    @apply btn border border-gold-400/40 bg-gradient-to-b from-gold-300 to-gold-500 text-ink-950 shadow-glow-sm;
+    @apply hover:from-gold-200 hover:to-gold-400 hover:shadow-glow active:scale-[0.99];
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/10 bg-white/[0.03] text-white/80 hover:border-gold-500/30 hover:bg-white/[0.06] hover:text-white;
+  }
+
+  .btn-subtle {
+    @apply btn bg-transparent text-white/55 hover:bg-white/5 hover:text-white;
+  }
+
+  .btn-danger {
+    @apply btn border border-red-500/20 bg-red-500/10 text-red-300 hover:border-red-500/40 hover:bg-red-500/20;
+  }
+
+  .btn-sm {
+    @apply rounded-lg px-2.5 py-1.5 text-xs;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg border border-transparent text-white/45 transition hover:border-white/10 hover:bg-white/5 hover:text-gold-300;
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/60;
+  }
+
+  .chip-gold {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-gold-500/25 bg-gold-500/10 px-2.5 py-1 text-[11px] font-medium text-gold-300;
+  }
+
+  .stat-card {
+    @apply glass glass-hover relative overflow-hidden p-5;
+  }
+
+  .stat-value {
+    @apply font-display text-3xl font-semibold tracking-tight text-white;
+  }
+
+  .stat-label {
+    @apply text-xs font-medium uppercase tracking-[0.12em] text-white/40;
+  }
+
+  .divider {
+    @apply border-t border-white/[0.07];
+  }
+
+  .table-shell {
+    @apply w-full overflow-x-auto rounded-xl border border-white/[0.08];
+  }
+
+  .data-table {
+    @apply w-full min-w-[640px] border-collapse text-left text-sm;
+  }
+
+  .data-table thead {
+    @apply bg-white/[0.04] text-[10px] uppercase tracking-[0.14em] text-white/40;
+  }
+
+  .data-table th {
+    @apply whitespace-nowrap px-4 py-3 font-semibold;
+  }
+
+  .data-table td {
+    @apply border-t border-white/[0.06] px-4 py-3 align-top text-xs leading-relaxed text-white/65;
+  }
+
+  .data-table tbody tr {
+    @apply transition hover:bg-white/[0.025];
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-white/45 transition-all duration-200;
+    @apply hover:bg-white/[0.05] hover:text-white;
+  }
+
+  .nav-item-active {
+    @apply bg-gold-500/[0.12] text-gold-200;
+    box-shadow: inset 2px 0 0 #e3bf68;
+  }
+
+  .skeleton {
+    @apply rounded-lg bg-white/[0.055];
+    background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.055), transparent);
+    background-size: 800px 100%;
+    background-repeat: no-repeat;
+    animation: shimmer 1.6s infinite linear;
+  }
+
+  .prose-rp {
+    @apply max-w-none text-[13.5px] leading-7 text-white/65;
+  }
+  .prose-rp h1 {
+    @apply mb-4 mt-2 font-display text-2xl font-semibold text-white;
+  }
+  .prose-rp h2 {
+    @apply mb-3 mt-8 border-b border-white/10 pb-2 font-display text-lg font-semibold text-gold-200;
+  }
+  .prose-rp h3 {
+    @apply mb-2 mt-6 font-display text-base font-semibold text-white/90;
+  }
+  .prose-rp h4 {
+    @apply mb-1.5 mt-4 text-sm font-semibold text-white/85;
+  }
+  .prose-rp p {
+    @apply my-3;
+  }
+  .prose-rp ul {
+    @apply my-3 list-disc space-y-1.5 pl-5 marker:text-gold-500;
+  }
+  .prose-rp ol {
+    @apply my-3 list-decimal space-y-1.5 pl-5 marker:text-gold-500;
+  }
+  .prose-rp li > p {
+    @apply my-1;
+  }
+  .prose-rp strong {
+    @apply font-semibold text-white/90;
+  }
+  .prose-rp em {
+    @apply text-white/55;
+  }
+  .prose-rp a {
+    @apply text-gold-300 underline decoration-gold-500/30 underline-offset-2 hover:text-gold-200;
+  }
+  .prose-rp blockquote {
+    @apply my-4 rounded-r-lg border-l-2 border-gold-500/60 bg-gold-500/[0.06] py-2 pl-4 pr-3 text-white/55;
+  }
+  .prose-rp code {
+    @apply rounded bg-white/10 px-1.5 py-0.5 font-mono text-[12px] text-gold-200;
+  }
+  .prose-rp pre {
+    @apply my-4 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4;
+  }
+  .prose-rp pre code {
+    @apply bg-transparent p-0 text-white/70;
+  }
+  .prose-rp table {
+    @apply my-5 w-full min-w-[600px] border-collapse overflow-hidden text-xs;
+  }
+  .prose-rp thead {
+    @apply bg-white/[0.06];
+  }
+  .prose-rp th {
+    @apply border border-white/10 px-3 py-2 text-left font-semibold text-white/80;
+  }
+  .prose-rp td {
+    @apply border border-white/[0.07] px-3 py-2 align-top;
+  }
+  .prose-rp hr {
+    @apply my-6 border-white/10;
+  }
+  .prose-rp > div:first-child {
+    overflow-x: auto;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
