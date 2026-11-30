@@ -123,6 +123,21 @@ For a deployed backend, set:
 VITE_API_URL=https://your-backend.example.com/api
 ```
 
+### Vercel deployment
+
+Deploy `backend` and `frontend` as separate Vercel projects. Set the backend
+framework to **FastAPI** and Python to **3.12**; configure `DATABASE_URL` with
+a managed PostgreSQL connection, a strong `SECRET_KEY`, `ENVIRONMENT=production`,
+`FRONTEND_ORIGIN` to the frontend's HTTPS origin, and
+`SCHEDULER_ENABLED=false`. The frontend uses the Vite preset and sets
+`VITE_API_URL` to the backend URL ending in `/api`.
+
+Vercel's function filesystem is temporary. The backend stores files under
+`/tmp/researchpilot` there, so uploaded PDFs and generated reports,
+presentations, and diagrams are not durable across function instances.
+Database records persist in PostgreSQL; use durable object storage for files
+and an external scheduler for background monitoring in a production deployment.
+
 ### Database choices
 
 | Mode | Configuration | Notes |

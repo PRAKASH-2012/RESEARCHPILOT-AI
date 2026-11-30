@@ -1,6 +1,7 @@
 """Application configuration loaded from environment variables."""
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -8,7 +9,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 ROOT_DIR = BACKEND_DIR.parent
-STORAGE_DIR = ROOT_DIR / "storage"
+DEFAULT_STORAGE_DIR = Path("/tmp/researchpilot") if os.getenv("VERCEL") == "1" else ROOT_DIR / "storage"
+STORAGE_DIR = Path(os.getenv("STORAGE_DIR", str(DEFAULT_STORAGE_DIR)))
 UPLOAD_DIR = STORAGE_DIR / "uploaded_papers"
 REPORT_DIR = STORAGE_DIR / "generated_reports"
 PRESENTATION_DIR = STORAGE_DIR / "generated_presentations"
@@ -76,14 +78,16 @@ class Settings(BaseSettings):
 
     @property
     def using_supabase(self) -> bool:
-        return self.database_url.strip().lower().startswith(("postgres", "postgresql"))
+        return self.supabase_configured and self.database_url.strip().lower().startswith(("postgres", "postgresql"))
 
     @property
     def database_label(self) -> str:
         if self.using_supabase:
             return "Supabase PostgreSQL"
-        if self.database_url.strip():
+        if self.database_url.strip().lower().startswith(("postgres", "postgresql")):
             return "PostgreSQL"
+        if self.database_url.strip():
+            return "Configured database"
         return "SQLite (local fallback)"
 
     @property

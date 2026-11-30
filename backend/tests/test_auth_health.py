@@ -1,6 +1,8 @@
 """Health, authentication and authorization tests."""
 from __future__ import annotations
 
+from app.config import Settings
+
 
 def test_health_is_ok(client):
     response = client.get("/api/health")
@@ -9,6 +11,23 @@ def test_health_is_ok(client):
     assert body["status"] == "ok"
     assert body["database"]["connected"] is True
     assert body["gemini"]["configured"] is False
+
+
+def test_generic_postgres_is_not_reported_as_supabase():
+    settings = Settings(database_url="postgresql://user:pass@db.example/app")
+
+    assert settings.database_label == "PostgreSQL"
+    assert settings.using_supabase is False
+
+
+def test_supabase_postgres_is_reported_as_supabase():
+    settings = Settings(
+        database_url="postgresql://user:pass@db.example/app",
+        supabase_url="https://project.supabase.co",
+    )
+
+    assert settings.database_label == "Supabase PostgreSQL"
+    assert settings.using_supabase is True
 
 
 def test_protected_route_requires_token(client):
